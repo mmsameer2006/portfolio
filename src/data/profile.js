@@ -1,46 +1,107 @@
-// EDIT EVERYTHING HERE. All sections read from this file.
+// EDIT EVERYTHING HERE. All content below comes from your resume (public/Sameer_Resume.pdf).
+
 export const profile = {
   name: 'Mohamed Sameer M',
   title: 'AI & Data Science | Data Analyst | Data Science Fresher',
-  tagline: 'Turning Data Into Meaningful Insights.',
+  headline: 'Turning Data Into Meaningful Insights.',
+  intro:
+    'Final-year B.Tech Artificial Intelligence and Data Science student with hands-on project experience in Python, SQL, Power BI and data science. Seeking Data Analyst or Data Science fresher roles.',
   email: 'mmsameer2006@gmail.com',
+  githubUser: 'mmsameer2006',
   github: 'https://github.com/mmsameer2006',
   linkedin: 'https://www.linkedin.com/in/mohamed-sameer-m-13893636b/',
-  resume: '/resume.pdf', // replace the file at public/resume.pdf
-  about: 'Final-year B.Tech Artificial Intelligence and Data Science student with hands-on project experience in Python, SQL, Power BI and data science. Built analytical dashboards, cleaned and visualized real-world datasets, and applied foundational machine learning techniques through academic and personal projects. Completed a Power BI internship and seeking Data Analyst or Data Science fresher roles.',
+  resume: '/Sameer_Resume.pdf', // file lives in public/Sameer_Resume.pdf
+  photo: '/profile.jpg', // optional: add public/profile.jpg (square). A placeholder shows until then.
+  siteUrl: 'https://portfolio-mohamed-sameer2.vercel.app',
+  seeking: 'Data Analyst and Data Science fresher roles',
 }
 
-export const skillGroups = {
-  Programming: ['Python', 'Object-Oriented Programming (OOP)'],
-  'Data Analytics': ['Data Cleaning', 'Data Preprocessing', 'Exploratory Data Analysis (EDA)', 'Statistics', 'Data Analysis'],
-  'Visualization & BI': ['Power BI', 'DAX', 'Power Query', 'Excel', 'Data Visualization', 'KPI Development', 'Matplotlib', 'Seaborn'],
-  Database: ['SQL', 'PostgreSQL'],
-  'Data Science / ML': ['Pandas', 'NumPy', 'Scikit-learn', 'Regression', 'Classification', 'Clustering', 'Model Evaluation'],
-  Tools: ['Jupyter Notebook', 'VS Code', 'Git', 'GitHub'],
-}
+// The quick summary strip under the hero.
+export const glance = [
+  { label: 'Who I am', value: 'Final-year B.Tech AI & Data Science student' },
+  { label: 'Core skills', value: 'Python · SQL · Power BI · Pandas · Scikit-learn' },
+  { label: 'Projects built', value: 'Expense settlement app · HR dashboard · Sales analyzer' },
+  { label: 'Looking for', value: profile.seeking },
+]
 
-// Taken from your resume. `repo` adds a Source code button (GitHub repo name); `demo` adds a Live demo button.
-export const projects = [
-  { title: 'Google Pay Expense Sharing System', repo: 'Google-pay-Expense-Sharing',
-    overview: "Object-oriented Python application inspired by Google Pay split expenses to log shared trip costs, validate payer names and amounts, and compute each person's equal share and net balance. Uses a two-pointer greedy settlement algorithm to minimize payments, settling a ₹4,805 three-person trip in 2 transactions.",
-    tech: ['Python', 'OOP', 'Greedy Algorithm', 'Jupyter Notebook'] },
-  { title: 'HR Analytics Dashboard', repo: 'HR---Analytics-Dashboard',
-    overview: 'Multi-page interactive Power BI dashboard analyzing headcount, attrition, performance and salary trends for a 1,000-employee dataset. Data prepared with Power Query, with DAX measures for KPIs such as active headcount, attrition rate and average salary.',
-    tech: ['Power BI', 'DAX', 'Power Query', 'Excel'] },
-  { title: 'Python Sales Data Analyzer', repo: 'python-sales-data-analyzer',
-    overview: 'Python pipeline to clean sales data (duplicates, nulls, invalid values) and compute 10 business KPIs including revenue, order value and top products, with visualizations of monthly trends and sales by category, city, product and payment mode.',
-    tech: ['Python', 'Pandas', 'NumPy', 'Matplotlib'] },
+export const aboutText =
+  'Final-year B.Tech Artificial Intelligence and Data Science student with hands-on project experience in Python, SQL, Power BI and data science. I have built analytical dashboards, cleaned and visualized real-world datasets, and applied foundational machine learning techniques through academic and personal projects. I completed a Power BI internship and I am seeking Data Analyst or Data Science fresher roles.'
+
+export const aboutPoints = [
+  'B.Tech – Artificial Intelligence and Data Science (Final Year)',
+  'Dhanalakshmi Srinivasan Engineering College, Perambalur, Tamil Nadu',
+  'HCL GUVI – Data Science (currently pursuing)',
+  'Completed Power BI internship at Cognifyz IT Solutions',
+  'Seeking Data Analyst or Data Science fresher roles',
+]
+
+export const skillGroups = [
+  { name: 'Programming', icon: 'code', items: ['Python', 'Object-Oriented Programming (OOP)'] },
+  { name: 'Data Analytics', icon: 'db', items: ['Data Cleaning', 'Data Preprocessing', 'Exploratory Data Analysis (EDA)', 'Statistics', 'Data Analysis'] },
+  { name: 'Visualization & BI', icon: 'chart', items: ['Power BI', 'DAX', 'Power Query', 'Excel', 'Data Visualization', 'KPI Development', 'Matplotlib', 'Seaborn'] },
+  { name: 'Database', icon: 'db', items: ['SQL', 'PostgreSQL'] },
+  { name: 'Data Science / ML', icon: 'brain', items: ['Pandas', 'NumPy', 'Scikit-learn', 'Regression', 'Classification', 'Clustering', 'Model Evaluation'] },
+  { name: 'Tools', icon: 'tools', items: ['Jupyter Notebook', 'VS Code', 'Git', 'GitHub'] },
+]
+
+// `repo` = GitHub repo name (used for the GitHub button). Add `demo: 'https://…'` for a Live Demo button.
+export const builtProjects = [
+  {
+    title: 'Google Pay Expense Sharing System',
+    icon: 'wallet',
+    repo: 'Google-pay-Expense-Sharing',
+    description:
+      "Built an object-oriented Python application inspired by Google Pay split expenses to log shared trip costs, validate payer names and amounts, and compute each person's equal share and net balance. Implemented a two-pointer greedy settlement algorithm to minimize payments, settling a ₹4,805 three-person trip in just 2 transactions.",
+    tech: ['Python', 'OOP', 'Greedy Algorithm', 'Jupyter Notebook'],
+  },
+  {
+    title: 'HR Analytics Dashboard',
+    icon: 'users',
+    repo: 'HR---Analytics-Dashboard',
+    description:
+      'Developed a multi-page interactive Power BI dashboard analyzing headcount, attrition, performance and salary trends for a 1,000-employee dataset. Prepared data with Power Query and built DAX measures for KPIs such as active headcount, attrition rate and average salary.',
+    tech: ['Power BI', 'DAX', 'Power Query', 'Excel'],
+  },
+  {
+    title: 'Python Sales Data Analyzer',
+    icon: 'chart',
+    repo: 'python-sales-data-analyzer',
+    description:
+      'Built a Python pipeline to clean sales data (duplicates, nulls, invalid values) and compute 10 business KPIs including revenue, order value and top products. Generated visualizations of monthly trends and sales by category, city, product and payment mode to support business insights.',
+    tech: ['Python', 'Pandas', 'NumPy', 'Matplotlib'],
+  },
 ]
 
 export const experience = [
-  { role: 'Power BI Intern', org: 'Cognifyz IT Solutions (Remote)', status: 'Completed', period: 'Aug 2026 – Sep 2026',
-    points: ['Developed interactive Power BI dashboards using structured datasets.', 'Performed data transformation and preparation for analytical reporting.', 'Created KPI-driven visualizations and dashboard navigation.', 'Completed assigned Power BI internship tasks and delivered business-oriented reports.'] },
+  {
+    role: 'Power BI Intern',
+    org: 'Cognifyz IT Solutions (Remote)',
+    statusNote: 'Completed',
+    period: 'Aug 2026 – Sep 2026',
+    points: [
+      'Developed interactive Power BI dashboards using structured datasets.',
+      'Performed data transformation and preparation for analytical reporting.',
+      'Created KPI-driven visualizations and dashboard navigation.',
+      'Completed assigned Power BI internship tasks and delivered business-oriented reports.',
+    ],
+  },
 ]
 
 export const education = [
-  { title: 'B.Tech – Artificial Intelligence and Data Science', note: 'Final Year', place: 'Dhanalakshmi Srinivasan Engineering College, Perambalur, Tamil Nadu · Final Year' },
-  { title: 'Data Science Course', place: 'HCL GUVI · Currently pursuing' },
+  {
+    title: 'B.Tech – Artificial Intelligence and Data Science',
+    place: 'Dhanalakshmi Srinivasan Engineering College, Perambalur, Tamil Nadu',
+    note: 'Final Year',
+    icon: 'cap',
+  },
+  {
+    title: 'HCL GUVI – Data Science',
+    place: 'Course / Certification',
+    note: 'Currently pursuing',
+    icon: 'book',
+  },
 ]
 
-// Add real certificates: { title, issuer, image: '/certs/file.png', link: 'https://...' }
-export const certificates = [{ title: 'HCL GUVI – Data Science', issuer: 'Currently pursuing' }]
+// Empty on purpose: the resume lists no completed certificate. Add one when you have it:
+// { title, issuer, image: '/certs/file.png', link: 'https://…' }
+export const certificates = []

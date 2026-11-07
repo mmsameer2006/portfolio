@@ -1,29 +1,182 @@
-import { lazy, Suspense } from 'react'
+import { Component, lazy, Suspense, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Github, Linkedin, ChevronDown } from 'lucide-react'
+import { Github, Linkedin, ChevronDown, Download, Mail, ArrowRight } from 'lucide-react'
 import { Magnetic } from './ui.jsx'
-import { profile } from '../data/profile.js'
+import { profile, glance } from '../data/profile.js'
+
 const Scene = lazy(() => import('./Scene.jsx'))
 
-export default function Hero() {
+function webglOk() {
+  try {
+    const c = document.createElement('canvas')
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')))
+  } catch {
+    return false
+  }
+}
+
+// If WebGL fails for any reason, show a CSS orb instead of a blank box.
+class SceneBoundary extends Component {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    return this.state.failed ? <div className="orb" /> : this.props.children
+  }
+}
+
+function Avatar() {
+  const [failed, setFailed] = useState(false)
   return (
-    <header id="home" className="relative flex min-h-screen items-center overflow-hidden">
-      <div className="absolute inset-0 opacity-70 md:opacity-100" aria-hidden><Suspense fallback={null}><Scene /></Suspense></div>
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_40%,rgba(139,92,246,.18),transparent_60%)]" />
-      <div className="relative mx-auto w-full max-w-6xl px-5 pt-20">
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="text-neon tracking-[0.3em] text-xs md:text-sm">AI &amp; DATA SCIENCE ENTHUSIAST</motion.p>
-        <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.8 }} className="grad-text mt-4 text-5xl font-bold uppercase leading-[1.05] md:text-8xl">Mohamed<br />Sameer M</motion.h1>
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }} className="mt-6 max-w-md text-lg italic text-white/70">“{profile.tagline}”</motion.p>
-        <div className="mt-8 flex flex-wrap gap-4">
-          <Magnetic href="#projects" className="rounded-full bg-gradient-to-r from-violet to-neon px-7 py-3 font-semibold text-bg">Explore My Work</Magnetic>
-          <Magnetic href={profile.resume} download className="glass glow rounded-full px-7 py-3 font-semibold">Download Resume</Magnetic>
+    <div className="glass hud absolute bottom-3 left-3 flex items-center gap-3 rounded-2xl p-2 pr-4 md:bottom-5 md:left-5">
+      {failed ? (
+        <div
+          className="grid h-14 w-14 place-items-center rounded-xl bg-gradient-to-br from-blue to-violet font-display text-xl font-bold md:h-16 md:w-16"
+          title="Add public/profile.jpg to show your photo"
+        >
+          MS
         </div>
-        <div className="mt-8 flex gap-4">
-          <a aria-label="GitHub" href={profile.github} target="_blank" rel="noreferrer" className="glass glow rounded-full p-3"><Github size={20} /></a>
-          <a aria-label="LinkedIn" href={profile.linkedin} target="_blank" rel="noreferrer" className="glass glow rounded-full p-3"><Linkedin size={20} /></a>
-        </div>
+      ) : (
+        <img
+          src={profile.photo}
+          alt="Mohamed Sameer M"
+          width="64"
+          height="64"
+          onError={() => setFailed(true)}
+          className="h-14 w-14 rounded-xl object-cover md:h-16 md:w-16"
+        />
+      )}
+      <div className="text-left leading-tight">
+        <p className="text-sm font-semibold">Mohamed Sameer M</p>
+        <p className="mt-0.5 flex items-center gap-2 text-xs text-muted">
+          <span className="pulse-dot inline-block h-2 w-2 rounded-full bg-cyan" /> Open to fresher roles
+        </p>
       </div>
-      <a href="#about" aria-label="Scroll down" className="absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce text-neon"><ChevronDown /></a>
+    </div>
+  )
+}
+
+export default function Hero() {
+  const [gl] = useState(webglOk)
+  return (
+    <header id="home" className="relative z-10">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-10 pt-28 md:pt-32 lg:min-h-screen lg:grid-cols-[1.1fr_1fr] lg:pb-16">
+        <div>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="kicker"
+          >
+            // Data Science · Machine Learning · Analytics
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.7 }}
+            className="mt-4 text-5xl font-bold leading-[1.05] md:text-7xl"
+          >
+            Mohamed <span className="grad-text">Sameer M</span>
+          </motion.h1>
+          <motion.h2
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+            className="mt-4 text-lg font-medium text-white/90 md:text-2xl"
+          >
+            {profile.title}
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.65 }}
+            className="mt-5 text-xl font-semibold italic text-cyan md:text-2xl"
+          >
+            “{profile.headline}”
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.8 }}
+            className="mt-5 max-w-xl leading-relaxed text-muted"
+          >
+            {profile.intro}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.95 }}
+            className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+          >
+            <Magnetic href="#projects" className="btn btn-primary">
+              Explore My Projects <ArrowRight size={18} />
+            </Magnetic>
+            <Magnetic href={profile.resume} download="Sameer_Resume.pdf" className="btn btn-ghost">
+              <Download size={18} /> Download Resume
+            </Magnetic>
+            <Magnetic href="#contact" className="btn btn-ghost">
+              <Mail size={18} /> Contact Me
+            </Magnetic>
+          </motion.div>
+
+          <div className="mt-7 flex gap-3">
+            <a aria-label="GitHub profile" href={profile.github} target="_blank" rel="noreferrer" className="icon-btn">
+              <Github size={20} />
+            </a>
+            <a aria-label="LinkedIn profile" href={profile.linkedin} target="_blank" rel="noreferrer" className="icon-btn">
+              <Linkedin size={20} />
+            </a>
+            <a aria-label="Email me" href={`mailto:${profile.email}`} className="icon-btn">
+              <Mail size={20} />
+            </a>
+          </div>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.4, duration: 0.8 }}
+          className="glass hud relative mx-auto aspect-[4/3] w-full max-w-[560px] overflow-hidden rounded-3xl lg:aspect-square"
+        >
+          <div className="absolute inset-0" aria-hidden>
+            {gl ? (
+              <SceneBoundary>
+                <Suspense fallback={<div className="orb" />}>
+                  <Scene />
+                </Suspense>
+              </SceneBoundary>
+            ) : (
+              <div className="orb" />
+            )}
+          </div>
+          <span className="kicker absolute right-4 top-4 rounded-full border border-cyan/30 bg-bg/60 px-3 py-1 text-[0.65rem]">
+            live 3D data viz
+          </span>
+          <Avatar />
+        </motion.div>
+      </div>
+
+      {/* The "10-second" summary: who, skills, projects, opportunity */}
+      <div className="mx-auto max-w-6xl px-5 pb-6">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {glance.map((g) => (
+            <li key={g.label} className="glass rounded-2xl p-4">
+              <p className="kicker text-[0.68rem]">{g.label}</p>
+              <p className="mt-1.5 text-sm text-white/85">{g.value}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <a
+        href="#about"
+        aria-label="Scroll to About"
+        className="mx-auto mt-6 hidden w-fit animate-bounce text-cyan lg:block"
+      >
+        <ChevronDown />
+      </a>
     </header>
   )
 }

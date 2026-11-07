@@ -1,35 +1,41 @@
-# Mohamed Sameer M – 3D Data Science Portfolio
+# Mohamed Sameer M – Data Science Portfolio
 
-React + Vite + Tailwind + Three.js (React Three Fiber, Drei) + Framer Motion + Recharts.
+React + Vite + Tailwind CSS + Three.js (React Three Fiber, Drei) + Framer Motion + Lucide + Recharts.
 
 ## Run locally (VS Code)
 ```bash
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # production build in dist/
+npm run preview  # test the production build
 ```
 
 ## Edit your content
-Everything lives in `src/data/profile.js`: email, about text, skills, projects, internship, education, certificates.
-- **Email:** replace `your.email@example.com`.
-- **Resume:** overwrite `public/resume.pdf` (same filename).
-- **Project screenshots:** put images in `public/projects/` and add `image: '/projects/name.png'` to the project.
-- **Live demo buttons:** add `demo: 'https://...'` to a project.
-- **Certificates:** add real entries to `certificates` (images in `public/certs/`). The list is empty until you do.
+Everything lives in **`src/data/profile.js`**: hero text, about, skills, projects, internships, education, certificates.
+
+| Want to change | Do this |
+|---|---|
+| Resume | Replace `public/Sameer_Resume.pdf` (keep the filename) |
+| Profile photo | Add a square `public/profile.jpg` (a placeholder shows until then) |
+| Add a project | Add it to `builtProjects` with `repo: 'RepoName'` (and `demo: 'https://…'` if hosted) |
+| Project screenshots | Not used by default, so nothing can look broken. Add images in `public/projects/` if you want them |
+| Certificate | Add `{ title, issuer, image: '/certs/x.png', link }` to `certificates` |
+
+Notes:
+- All content comes from your resume. Nothing else is shown.
+- GitHub buttons check your real repo list from the GitHub API in the browser. If a repo name is not found, the button points to your GitHub profile instead of a dead link.
+- Skill cards show no percentages. The animated line is decoration only.
 
 ## Contact form
-Without setup it opens your mail app (mailto). For real submissions: create a free form at formspree.io, copy `.env.example` to `.env`, and set `VITE_FORM_ENDPOINT`. On Vercel add the same variable under Project Settings → Environment Variables.
+Without setup it validates the form and opens the visitor's mail app (mailto). For real submissions: create a free form at formspree.io, copy `.env.example` to `.env`, and set `VITE_FORM_ENDPOINT`. On Vercel add the same variable under Project Settings → Environment Variables, then redeploy.
 
 ## Upload to GitHub
 ```bash
-git init && git add . && git commit -m "Portfolio"
-git branch -M main
-git remote add origin https://github.com/mmsameer2006/portfolio.git
-git push -u origin main
+git add . && git commit -m "Redesign portfolio" && git push
 ```
 
 ## Deploy to Vercel
-Import the GitHub repo at vercel.com/new. Vite is auto-detected (build `npm run build`, output `dist`). Click Deploy.
+Import the repo at vercel.com/new. Vite is auto-detected (build `npm run build`, output `dist`). `vercel.json` adds caching headers.
 
-## Performance notes
-Phones and low-core devices get fewer 3D nodes and capped pixel ratio; `prefers-reduced-motion` stops 3D motion and CSS animation. The 3D scene and charts are lazy-loaded.
+## Performance
+The 3D scene is lazy-loaded in its own chunk. Phones and low-core devices get a smaller scene and a capped pixel ratio. WebGL failure or `prefers-reduced-motion` falls back to a static or CSS visual. The custom cursor only appears with a mouse.
