@@ -10,7 +10,7 @@ export const profile = {
   githubUser: 'mmsameer2006',
   github: 'https://github.com/mmsameer2006',
   linkedin: 'https://www.linkedin.com/in/mohamed-sameer-m-13893636b/',
-  resume: '/Sameer_Resume.pdf', // file lives in public/Sameer_Resume.pdf
+  resume: '/Mohamed_sameer_M_AI%26Ds_resume.pdf',
   photo: '/profile.jpg', // optional: add public/profile.jpg (square). A placeholder shows until then.
   siteUrl: 'https://portfolio-mohamed-sameer2.vercel.app',
   seeking: 'Data Analyst and Data Science fresher roles',
