@@ -50,6 +50,7 @@ export const builtProjects = [
     title: 'Google Pay Expense Sharing System',
     icon: 'wallet',
     repo: 'Google-pay-Expense-Sharing',
+    demo: '#gpay-demo', // interactive demo section on this page
     description:
       "Built an object-oriented Python application inspired by Google Pay split expenses to log shared trip costs, validate payer names and amounts, and compute each person's equal share and net balance. Implemented a two-pointer greedy settlement algorithm to minimize payments, settling a ₹4,805 three-person trip in just 2 transactions.",
     tech: ['Python', 'OOP', 'Greedy Algorithm', 'Jupyter Notebook'],

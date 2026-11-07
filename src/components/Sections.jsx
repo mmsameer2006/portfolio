@@ -6,6 +6,7 @@ import {
   Send, CheckCircle2, AlertCircle, FileText, Check,
 } from 'lucide-react'
 import { Section, Tilt, Magnetic } from './ui.jsx'
+import ExpenseDemo from './ExpenseDemo.jsx'
 import { useGithubRepos } from '../hooks/useGithubRepos.js'
 import {
   profile, aboutPoints, aboutText, skillGroups, builtProjects, experience, education, certificates,
@@ -131,7 +132,11 @@ function ProjectCard({ p, repos }) {
             <Github size={16} /> {sourceLabel}
           </a>
           {demo ? (
-            <a href={demo} target="_blank" rel="noreferrer" className="btn btn-primary btn-sm">
+            <a
+              href={demo}
+              {...(demo.startsWith('#') ? {} : { target: '_blank', rel: 'noreferrer' })}
+              className="btn btn-primary btn-sm"
+            >
               <ExternalLink size={16} /> Live Demo
             </a>
           ) : (
@@ -154,6 +159,7 @@ export function Projects() {
           <ProjectCard key={p.title} p={p} repos={repos} />
         ))}
       </div>
+      <ExpenseDemo />
     </Section>
   )
 }
