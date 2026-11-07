@@ -1,4 +1,4 @@
-// EDIT EVERYTHING HERE. All content below comes from your resume (public/Sameer_Resume.pdf).
+// EDIT EVERYTHING HERE. All content below comes from your resume (public/Mohamed_sameer_M_resume.pdf).
 
 export const profile = {
   name: 'Mohamed Sameer M',
@@ -10,9 +10,9 @@ export const profile = {
   githubUser: 'mmsameer2006',
   github: 'https://github.com/mmsameer2006',
   linkedin: 'https://www.linkedin.com/in/mohamed-sameer-m-13893636b/',
-  resume: '/Mohamed_sameer_M_AI%26Ds_resume.pdf',
+  resume: '/Mohamed_sameer_M_resume.pdf',
   photo: '/profile.jpg', // optional: add public/profile.jpg (square). A placeholder shows until then.
-  siteUrl: 'https://portfolio-mohamed-sameer2.vercel.app',
+  siteUrl: 'https://mmsameer-portfolio.vercel.app',
   seeking: 'Data Analyst and Data Science fresher roles',
 }
 
