@@ -144,26 +144,26 @@ function Rig({ children, reduced }) {
   return <group ref={g}>{children}</group>
 }
 
-export default function Scene() {
+export default function Scene({ active = true }) {
   const low = window.innerWidth < 768 || (navigator.hardwareConcurrency || 8) <= 4
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   return (
     <Canvas
       camera={{ position: [0, 1.1, 5.2], fov: 45 }}
-      dpr={low ? 1 : [1, 1.75]}
-      frameloop={reduced ? 'demand' : 'always'}
-      gl={{ antialias: !low, powerPreference: 'high-performance' }}
+      dpr={low ? 1 : [1, 1.5]}
+      frameloop={reduced ? 'demand' : active ? 'always' : 'never'}
+      gl={{ antialias: false, powerPreference: 'high-performance' }}
     >
       <ambientLight intensity={0.55} />
       <pointLight position={[3, 3, 3]} intensity={40} color="#00E5FF" />
       <pointLight position={[-3, 1, 2]} intensity={40} color="#8B5CF6" />
       <Rig reduced={reduced}>
-        <Bars size={low ? 4 : 6} reduced={reduced} />
+        <Bars size={low ? 4 : 5} reduced={reduced} />
         <gridHelper args={[3.2, low ? 8 : 12, '#8B5CF6', '#2a2f55']} position={[0, -0.9, 0]} />
-        <Scatter count={low ? 24 : 48} />
+        <Scatter count={low ? 20 : 36} />
         <Shapes reduced={reduced} />
       </Rig>
-      <Particles count={low ? 200 : 700} reduced={reduced} />
+      <Particles count={low ? 150 : 350} reduced={reduced} />
     </Canvas>
   )
 }

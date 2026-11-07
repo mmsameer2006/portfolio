@@ -1,5 +1,5 @@
-import { Component, lazy, Suspense, useState } from 'react'
-import { motion } from 'framer-motion'
+import { Component, lazy, Suspense, useRef, useState } from 'react'
+import { motion, useInView } from 'framer-motion'
 import { Github, Linkedin, ChevronDown, Download, Mail, ArrowRight } from 'lucide-react'
 import { Magnetic } from './ui.jsx'
 import { profile, glance } from '../data/profile.js'
@@ -59,6 +59,8 @@ function Avatar() {
 
 export default function Hero() {
   const [gl] = useState(webglOk)
+  const sceneRef = useRef(null)
+  const visible = useInView(sceneRef)
   return (
     <header id="home" className="relative z-10">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-10 pt-28 md:pt-32 lg:min-h-screen lg:grid-cols-[1.1fr_1fr] lg:pb-16">
@@ -138,13 +140,14 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.4, duration: 0.8 }}
+          ref={sceneRef}
           className="glass hud relative mx-auto aspect-[4/3] w-full max-w-[560px] overflow-hidden rounded-3xl lg:aspect-square"
         >
           <div className="absolute inset-0" aria-hidden>
             {gl ? (
               <SceneBoundary>
                 <Suspense fallback={<div className="orb" />}>
-                  <Scene />
+                  <Scene active={visible} />
                 </Suspense>
               </SceneBoundary>
             ) : (

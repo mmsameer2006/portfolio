@@ -33,9 +33,7 @@ section {
 @layer components {
   /* Glass card with a soft HUD-style glowing border */
   .glass {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)), rgba(17, 19, 26, 0.72);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)), rgba(17, 19, 26, 0.9);
     border: 1px solid rgba(139, 92, 246, 0.28);
     box-shadow: 0 20px 50px -24px rgba(59, 130, 246, 0.45);
   }
@@ -180,50 +178,16 @@ section {
   }
 }
 
-/* Animated gradient background (transform only, cheap on GPU) */
+/* Light-weight ambient background: static gradients only (no blur filters, no animation) */
 .ambient {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  overflow: hidden;
-}
-.ambient i {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.22;
-  will-change: transform;
-}
-.ambient i:nth-child(1) {
-  width: 46vw;
-  height: 46vw;
-  left: -10vw;
-  top: 10vh;
-  background: #3b82f6;
-  animation: drift 26s ease-in-out infinite alternate;
-}
-.ambient i:nth-child(2) {
-  width: 40vw;
-  height: 40vw;
-  right: -8vw;
-  top: 40vh;
-  background: #8b5cf6;
-  animation: drift 32s ease-in-out infinite alternate-reverse;
-}
-.ambient i:nth-child(3) {
-  width: 30vw;
-  height: 30vw;
-  left: 35vw;
-  bottom: -10vh;
-  background: #00e5ff;
-  opacity: 0.1;
-  animation: drift 38s ease-in-out infinite alternate;
-}
-@keyframes drift {
-  to {
-    transform: translate3d(8vw, -6vh, 0) scale(1.15);
-  }
+  background:
+    radial-gradient(40vw 40vw at 5% 25%, rgba(59, 130, 246, 0.14), transparent 70%),
+    radial-gradient(38vw 38vw at 95% 55%, rgba(139, 92, 246, 0.16), transparent 70%),
+    radial-gradient(30vw 30vw at 45% 100%, rgba(0, 229, 255, 0.07), transparent 70%);
 }
 @keyframes pulseDot {
   0%, 100% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.7); }
