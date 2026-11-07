@@ -29,7 +29,7 @@ export function About() {
         <div>
           <p className="text-lg leading-relaxed text-white/80">{aboutText}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Magnetic href={profile.resume} download="Sameer_Resume.pdf" className="btn btn-primary">
+            <Magnetic href={profile.resume} download="Mohamed_sameer_M_AI&Ds_resume.pdf" className="btn btn-primary">
               <Download size={18} /> Download Resume
             </Magnetic>
             <Magnetic href="#contact" className="btn btn-ghost">
@@ -321,10 +321,10 @@ export function Resume() {
       <div className="grid gap-6 md:grid-cols-[1fr_1.6fr]">
         <Tilt className="flex flex-col justify-center p-7">
           <FileText size={34} className="text-cyan" />
-          <h3 className="mt-4 text-xl font-bold">Sameer_Resume.pdf</h3>
+          <h3 className="mt-4 text-xl font-bold">Mohamed_sameer_M_AI&amp;Ds_resume.pdf</h3>
           <p className="mt-2 text-sm text-white/70">Skills, projects, internships and education in one page.</p>
           <div className="mt-6 flex flex-col gap-3">
-            <Magnetic href={profile.resume} download="Sameer_Resume.pdf" className="btn btn-primary">
+            <Magnetic href={profile.resume} download="Mohamed_sameer_M_AI&Ds_resume.pdf" className="btn btn-primary">
               <Download size={18} /> Download Resume
             </Magnetic>
             <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-ghost">

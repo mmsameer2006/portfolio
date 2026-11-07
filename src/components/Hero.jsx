@@ -115,7 +115,7 @@ export default function Hero() {
             <Magnetic href="#projects" className="btn btn-primary">
               Explore My Projects <ArrowRight size={18} />
             </Magnetic>
-            <Magnetic href={profile.resume} download="Mohamed_sameer_M_AI&DS_resume.pdf" className="btn btn-ghost">
+            <Magnetic href={profile.resume} download="Mohamed_sameer_M_AI&Ds_resume.pdf" className="btn btn-ghost">
               <Download size={18} /> Download Resume
             </Magnetic>
             <Magnetic href="#contact" className="btn btn-ghost">
