@@ -3,15 +3,16 @@ import { Plus, Trash2 } from 'lucide-react'
 
 // Browser version of the logic in my Python notebook (Gpay_Expenses_Sharing.ipynb):
 // 3 friends, equal share = total / 3, then a two-pointer greedy settlement.
-const FRIENDS = ['Alice', 'Bob', 'Carol']
-const TYPES = ['Accommodation', 'Meals']
+const FRIENDS = ['Naveen', 'Raj', 'Hari']
+const TYPES = ['Accommodation', 'Meals', 'Travel']
 const r2 = (n) => Math.round(n * 100) / 100
 
 // Same sample data as the notebook run.
 const SAMPLE = [
-  { type: 'Meals', who: 'Bob', amount: '455' },
-  { type: 'Accommodation', who: 'Carol', amount: '4000' },
-  { type: 'Meals', who: 'Alice', amount: '350' },
+  { type: 'Travel', who: 'Naveen', amount: '8500' },
+  { type: 'Meals', who: 'Raj', amount: '565' },
+  { type: 'Accommodation', who: 'Hari', amount: '4200' },
+  { type: 'Meals', who: 'Raj', amount: '645' },
 ]
 
 function settle(rows) {
@@ -23,7 +24,7 @@ function settle(rows) {
     else if (!r.amount || !Number.isFinite(amount) || amount <= 0) errors.push(`Expense ${i + 1}: enter an amount greater than 0.`)
     else valid.push({ who: r.who, amount })
   })
-  const paid = { Alice: 0, Bob: 0, Carol: 0 }
+  const paid = { Naveen: 0, Raj: 0, Hari: 0 }
   let total = 0
   valid.forEach((e) => {
     paid[e.who] += e.amount
@@ -61,7 +62,7 @@ export default function ExpenseDemo() {
       <p className="kicker text-[0.7rem]">Live demo</p>
       <h3 className="mt-1 text-2xl font-bold">Google Pay Expense Sharing: try it</h3>
       <p className="mt-2 max-w-2xl text-sm text-muted">
-        A browser version of the same logic as my Python notebook: three friends (Alice, Bob, Carol) split trip costs equally and settle with the fewest payments. It starts with the notebook's sample run. Edit the numbers to see it recalculate.
+        A browser version of the same logic as my Python notebook: three friends (Naveen, Raj, Hari) split trip costs equally and settle with the fewest payments. It starts with the notebook's sample run. Edit the numbers to see it recalculate.
       </p>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
@@ -90,7 +91,7 @@ export default function ExpenseDemo() {
             ))}
           </ul>
           <div className="mt-4 flex flex-wrap gap-3">
-            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setRows((rs) => [...rs, { type: 'Meals', who: 'Alice', amount: '' }])}>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setRows((rs) => [...rs, { type: 'Meals', who: 'Naveen', amount: '' }])}>
               <Plus size={16} /> Add expense
             </button>
             <button type="button" className="btn btn-ghost btn-sm" onClick={() => setRows(SAMPLE)}>
