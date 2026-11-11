@@ -12,7 +12,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/mohamed-sameer-m-13893636b/',
   resume: '/Mohamed_sameer_M_resume.pdf',
   photo: '/profile.jpg', // optional: add public/profile.jpg (square). A placeholder shows until then.
-  siteUrl: 'https://mmsameer-portfolio.vercel.app',
+  siteUrl: 'https://portfolio-mohamed-sameer2.vercel.app', // matches the live Vercel link on your GitHub repo
   seeking: 'Data Analyst and Data Science fresher roles',
 }
 
@@ -47,12 +47,12 @@ export const skillGroups = [
 // `repo` = GitHub repo name (used for the GitHub button). Add `demo: 'https://…'` for a Live Demo button.
 export const builtProjects = [
   {
-    title: 'Google Pay Expense Sharing System',
+    title: 'Google Pay Expense Sharing System', // <- change here if you renamed the project title
     icon: 'wallet',
-    repo: 'Google-pay-Expense-Sharing',
-    demo: '#gpay-demo', // interactive demo section on this page
+    repo: 'Google-pay-Expense-Sharing', // <- change here if you renamed the GitHub repo (exact repo name)
+    demo: '#gpay-demo', // interactive demo section on this page; remove this line if no #gpay-demo section exists
     description:
-      "Built an object-oriented Python application inspired by Google Pay split expenses to log shared trip costs, validate payer names and amounts, and compute each person's equal share and net balance. Implemented a two-pointer greedy settlement algorithm to minimize payments, settling a ₹4,805 three-person trip in just 2 transactions.",
+      "Built an object-oriented Python application inspired by Google Pay split expenses to log shared trip costs, validate payer names and amounts, and compute each person's equal share and net balance. Implemented a two-pointer greedy settlement algorithm to minimize payments, settling a ₹13,910 three-person trip (4 expenses) in just 2 transactions.",
     tech: ['Python', 'OOP', 'Greedy Algorithm', 'Jupyter Notebook'],
   },
   {
