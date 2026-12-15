@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
   Github, Linkedin, Mail, ExternalLink, Download, Code2, Database, BarChart3, Brain, Wrench,
   GraduationCap, BookOpen, Award, Wallet, Users, Truck, UserMinus, LayoutDashboard, ShieldAlert, Film,
@@ -94,7 +94,45 @@ export function Skills() {
           </motion.li>
         ))}
       </ul>
+      <SkillsChart />
     </Section>
+  )
+}
+
+/* ---------------- Skills chart ---------------- */
+// Built only from skillGroups, so it updates when you edit profile.js. It counts listed skills; it is not a proficiency score.
+function SkillsChart() {
+  const reduce = useReducedMotion()
+  const rows = skillGroups.map((g) => ({ name: g.name, count: g.items.length })).sort((a, b) => b.count - a.count)
+  const max = Math.max(...rows.map((r) => r.count))
+  const total = rows.reduce((sum, r) => sum + r.count, 0)
+  return (
+    <div className="glass mt-8 rounded-2xl p-6 md:p-8">
+      <h3 className="text-xl font-bold">Skills by area</h3>
+      <p className="mt-1 max-w-xl text-sm text-muted">
+        {total} tools and techniques across {rows.length} areas. Bar length is how many I list in each area, not how skilled I am.
+      </p>
+      <ul className="mt-6 space-y-4">
+        {rows.map((r, i) => (
+          <li key={r.name}>
+            <div className="flex items-baseline justify-between gap-4 text-sm">
+              <span className="text-white/85">{r.name}</span>
+              <span className="font-semibold tabular-nums text-cyan">{r.count}</span>
+            </div>
+            <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-white/10">
+              <motion.div
+                className="h-full rounded-full bg-gradient-to-r from-blue via-violet to-cyan"
+                initial={reduce ? false : { width: 0 }}
+                whileInView={{ width: `${(r.count / max) * 100}%` }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: i * 0.08, ease: 'easeOut' }}
+                style={reduce ? { width: `${(r.count / max) * 100}%` } : undefined}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
