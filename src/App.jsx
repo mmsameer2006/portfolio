@@ -5,7 +5,7 @@ import { profile } from './data/profile.js'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import { Cursor, ScrollProgress, BackToTop } from './components/ui.jsx'
-import { About, Skills, Projects, Experience, Education, Profiles, Resume, Contact } from './components/Sections.jsx'
+import { About, Skills, Projects, Education, Profiles, Resume, Contact } from './components/Sections.jsx'
 
 export default function App() {
   const [loading, setLoading] = useState(true)
@@ -62,7 +62,6 @@ export default function App() {
         <About />
         <Skills />
         <Projects />
-        <Experience />
         <Education />
         <Profiles />
         <Resume />

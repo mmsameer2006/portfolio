@@ -20,18 +20,17 @@ export const profile = {
 export const glance = [
   { label: 'Who I am', value: 'Final-year B.Tech AI & Data Science student' },
   { label: 'Core skills', value: 'Python · SQL · Power BI · Pandas · Scikit-learn' },
-  { label: 'Projects built', value: 'Expense settlement app · HR dashboard · Sales analyzer' },
+  { label: 'Projects built', value: 'Expense settlement app · HR dashboard · Uber ride analytics' },
   { label: 'Looking for', value: profile.seeking },
 ]
 
 export const aboutText =
-  'Final-year B.Tech Artificial Intelligence and Data Science student with hands-on project experience in Python, SQL, Power BI and data science. I have built analytical dashboards, cleaned and visualized real-world datasets, and applied foundational machine learning techniques through academic and personal projects. I completed a Power BI internship and I am seeking Data Analyst or Data Science fresher roles.'
+  'Final-year B.Tech Artificial Intelligence and Data Science student with hands-on project experience in Python, SQL, Power BI and data science. I have built analytical dashboards, cleaned and visualized real-world datasets, and applied foundational machine learning techniques through academic and personal projects. I am seeking Data Analyst or Data Science fresher roles.'
 
 export const aboutPoints = [
   'B.Tech – Artificial Intelligence and Data Science (Final Year)',
   'Dhanalakshmi Srinivasan Engineering College, Perambalur, Tamil Nadu',
   'HCL GUVI – Data Science (currently pursuing)',
-  'Completed Power BI internship at Cognifyz IT Solutions',
   'Seeking Data Analyst or Data Science fresher roles',
 ]
 
@@ -64,27 +63,13 @@ export const builtProjects = [
     tech: ['Power BI', 'DAX', 'Power Query', 'Excel'],
   },
   {
-    title: 'Python Sales Data Analyzer',
-    icon: 'chart',
-    repo: 'python-sales-data-analyzer',
+    title: 'Uber Ride History Analytics',
+    icon: 'car',
+    repo: 'Uber-Ride-History-Data-Analysis',
+    demo: 'https://uber-ride-history-data-analysis-exwcm4kkvjcuf9lhipjzfy.streamlit.app/',
     description:
-      'Built a Python pipeline to clean sales data (duplicates, nulls, invalid values) and compute 10 business KPIs including revenue, order value and top products. Generated visualizations of monthly trends and sales by category, city, product and payment mode to support business insights.',
-    tech: ['Python', 'Pandas', 'NumPy', 'Matplotlib'],
-  },
-]
-
-export const experience = [
-  {
-    role: 'Power BI Intern',
-    org: 'Cognifyz IT Solutions (Remote)',
-    statusNote: 'Completed',
-    period: 'Aug 2026 – Sep 2026',
-    points: [
-      'Developed interactive Power BI dashboards using structured datasets.',
-      'Performed data transformation and preparation for analytical reporting.',
-      'Created KPI-driven visualizations and dashboard navigation.',
-      'Completed assigned Power BI internship tasks and delivered business-oriented reports.',
-    ],
+      'Built an end-to-end analytics project that cleans raw Uber ride history (missing values, duplicates) and explores ride categories, purposes, daily and hourly patterns, travel distances and pickup/drop-off locations. Delivered the findings through an interactive six-module Streamlit dashboard with Plotly visualizations.',
+    tech: ['Python', 'Pandas', 'NumPy', 'Plotly', 'Streamlit', 'Jupyter Notebook'],
   },
 ]
 

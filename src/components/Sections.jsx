@@ -1,20 +1,20 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
-  Github, Linkedin, Mail, ExternalLink, Download, Code2, Database, BarChart3, Brain, Wrench, Briefcase,
+  Github, Linkedin, Mail, ExternalLink, Download, Code2, Database, BarChart3, Brain, Wrench,
   GraduationCap, BookOpen, Award, Wallet, Users, Truck, UserMinus, LayoutDashboard, ShieldAlert, Film,
-  Send, CheckCircle2, AlertCircle, FileText, Check,
+  Send, CheckCircle2, AlertCircle, FileText, Check, Car,
 } from 'lucide-react'
 import { Section, Tilt, Magnetic } from './ui.jsx'
 import ExpenseDemo from './ExpenseDemo.jsx'
 import { useGithubRepos } from '../hooks/useGithubRepos.js'
 import {
-  profile, aboutPoints, aboutText, skillGroups, builtProjects, experience, education, certificates,
+  profile, aboutPoints, aboutText, skillGroups, builtProjects, education, certificates,
 } from '../data/profile.js'
 
 const icons = {
   code: Code2, db: Database, chart: BarChart3, brain: Brain, tools: Wrench, wallet: Wallet, users: Users,
-  truck: Truck, churn: UserMinus, dash: LayoutDashboard, shield: ShieldAlert, film: Film, cap: GraduationCap, book: BookOpen,
+  truck: Truck, car: Car, churn: UserMinus, dash: LayoutDashboard, shield: ShieldAlert, film: Film, cap: GraduationCap, book: BookOpen,
 }
 const Icon = ({ name, ...p }) => {
   const C = icons[name] || Code2
@@ -160,51 +160,6 @@ export function Projects() {
         ))}
       </div>
       <ExpenseDemo />
-    </Section>
-  )
-}
-
-/* ---------------- Experience ---------------- */
-export function Experience() {
-  return (
-    <Section id="experience" kicker="Internship experience" title="Hands-on experience">
-      <ol className="relative space-y-6 border-l border-violet/50 pl-7 md:pl-10">
-        {experience.map((n, i) => {
-          const live = false
-          return (
-            <motion.li
-              key={n.role + n.org}
-              initial={{ opacity: 0, x: -24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="relative"
-            >
-              <span
-                className={`absolute -left-[37px] top-6 h-4 w-4 rounded-full md:-left-[53px] ${
-                  live ? 'pulse-dot bg-cyan' : 'bg-violet'
-                } shadow-[0_0_16px_currentColor]`}
-              />
-              <Tilt className="p-6">
-                <div className="flex flex-wrap items-center gap-3">
-                  <Briefcase size={20} className="text-cyan" />
-                  <span className={`chip ${live ? 'chip-cyan' : ''}`}>{live ? '● ' : '✓ '}{n.statusNote}</span>
-                  <span className="text-sm text-muted">{n.period}</span>
-                </div>
-                <h3 className="mt-3 text-2xl font-bold">{n.role}</h3>
-                <p className="text-white/70">{n.org}</p>
-                <ul className="mt-4 grid gap-2 text-sm text-white/80 sm:grid-cols-2">
-                  {n.points.map((f) => (
-                    <li key={f} className="flex gap-2">
-                      <Check size={16} className="mt-0.5 shrink-0 text-cyan" /> {f}
-                    </li>
-                  ))}
-                </ul>
-              </Tilt>
-            </motion.li>
-          )
-        })}
-      </ol>
     </Section>
   )
 }
