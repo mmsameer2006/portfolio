@@ -12,7 +12,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/mohamed-sameer-m-13893636b/',
   resume: '/Mohamed_sameer_M_resume.pdf',
   photo: '/profile.jpg', // optional: add public/profile.jpg (square). A placeholder shows until then.
-  siteUrl: 'https://portfolio-mohamed-sameer2.vercel.app', // matches the live Vercel link on your GitHub repo
+  siteUrl: 'https://mmsameer-portfolio.vercel.app', // matches the live Vercel link on your GitHub repo
   seeking: 'Data Analyst and Data Science fresher roles',
 }
 
